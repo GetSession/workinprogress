@@ -21,7 +21,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          subjectPattern: ^(?![A-ZÆØÅÄÖ]).+$
+          subjectPattern: ^(?![A-ZÆØÅÄÖ]).*[^.]$
           subjectPatternError: |
-            The subject "{subject}" in the PR title "{title}" starts with a capital letter.
-            Start it lowercase, e.g. "feat(markets): add a price page".
+            The subject "{subject}" in the PR title "{title}" starts with a capital letter or ends with a period.
+            Start it lowercase and leave off the period, e.g. "feat(markets): add a price page".
