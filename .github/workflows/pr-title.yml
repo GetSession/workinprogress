@@ -2,11 +2,12 @@ name: PR title
 
 # Squash merges use the PR title as the commit message on the default branch,
 # so the title must be a Conventional Commit: `type(scope): subject`, with the
-# subject starting lowercase. Only the title is checked, so it runs on title
-# changes, not on every push.
+# subject starting lowercase. It also runs on every push, so it can be made a
+# required check (a required check must report on the PR's latest commit); it
+# is a few-second job with no checkout.
 on:
   pull_request:
-    types: [opened, edited, reopened]
+    types: [opened, edited, reopened, synchronize]
 
 permissions:
   pull-requests: read
